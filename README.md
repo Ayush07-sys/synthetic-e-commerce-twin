@@ -99,6 +99,7 @@ Raw dataset files are excluded from this GitHub repository because of their size
 ## 5. Analysis Performed
 
 ### Customer Analytics
+
 - Customer distribution by segment.
 - Customer lifetime spending analysis.
 - Repeat purchase behavior.
@@ -106,6 +107,7 @@ Raw dataset files are excluded from this GitHub repository because of their size
 - Monthly cohort analysis.
 
 ### Revenue Analytics
+
 - Monthly revenue trends.
 - Month-over-month revenue growth.
 - Quarterly revenue analysis.
@@ -114,28 +116,33 @@ Raw dataset files are excluded from this GitHub repository because of their size
 - Revenue contribution by customer segment.
 
 ### Product Analytics
+
 - Top-performing products by revenue.
 - Product category performance.
 - Units sold and revenue comparison.
 - Product-level gross profit and margin analysis.
 
 ### Returns Analytics
+
 - Total returns and refund analysis.
 - Return reasons.
 - Return rates by product category.
 
 ### Session Analytics
+
 - Website session analysis.
 - Conversion rate by device.
 - Conversion rate by acquisition channel.
 
 ### Customer Support Analytics
+
 - Ticket status distribution.
 - Ticket category analysis.
 - Ticket priority analysis.
 - Average resolution time.
 
 ### Data Quality Validation
+
 - Duplicate primary key checks.
 - Selected null-value checks.
 - Foreign key integrity checks.
@@ -160,27 +167,32 @@ The following findings were obtained from the analyzed dataset.
 | Customer Support Tickets | 66,938 |
 
 ### Customer Insights
+
 - VIP customers represent approximately 6.97% of the customer base.
 - VIP customers contribute approximately 56.85% of total customer lifetime spending.
 - Repeat purchase rate across the available order history is approximately 50.92%.
 - VIP and loyal customers contribute approximately 86.49% of delivered order value.
 
 ### Product Insights
+
 - Electronics generates the highest category revenue.
 - The highest-revenue product is SKU016346, generating approximately $210,788.
 - SKU009527 generates the highest gross profit among the top ten products analyzed.
 - SKU013599 has the highest gross margin among those top ten products.
 
 ### Returns Insights
+
 - Apparel has the highest observed category return rate at approximately 7.64%.
 - Beauty has the lowest observed category return rate at approximately 1.68%.
 
 ### Session Insights
+
 - Mobile accounts for the largest number of sessions.
 - Desktop has a slightly higher conversion rate than mobile and tablet.
 - Conversion rates are very similar across devices and acquisition channels.
 
 ### Revenue Insights
+
 - Delivered revenue increases substantially across the analyzed years.
 - July has the highest aggregate monthly revenue across the available dataset.
 - Average order value remains relatively stable across calendar months.
@@ -191,7 +203,12 @@ The following findings were obtained from the analyzed dataset.
 
 The project includes an Excel dashboard containing six KPI cards and six visualizations.
 
+### Excel Dashboard Preview
+
+![Excel Dashboard](images/dashboard_preview.png)
+
 ### Key Performance Indicators
+
 - Total Orders
 - Delivered Revenue
 - Total Customers
@@ -200,6 +217,7 @@ The project includes an Excel dashboard containing six KPI cards and six visuali
 - Total Refunds
 
 ### Dashboard Visualizations
+
 1. Monthly Revenue Trend
 2. Customer Segment Distribution
 3. Revenue by Product Category
