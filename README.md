@@ -1,81 +1,207 @@
----
-license: cc-by-nc-4.0
-tags:
-  - synthetic
-  - ecommerce
-  - retail
-  - relational
-  - tabular
-task_categories:
-  - tabular-classification
-  - tabular-regression
-pretty_name: Free Synthetic E-commerce Twin
-size_categories:
-  - 10M<n<100M
----
+# Synthetic E-commerce Twin
+### End-to-End E-commerce Data Analytics Project
 
+An end-to-end e-commerce analytics project that explores customer behavior, purchasing patterns, product performance, revenue trends, returns, website conversion and customer support using Python, DuckDB, SQL and Microsoft Excel.
 
-
-# Free Synthetic E-commerce Twin
-
-A fully synthetic, internally-consistent e-commerce business across seven relational tables — customers, products, sessions, orders, order_items, returns, and support_tickets — that actually join. Every foreign key resolves, the money reconciles (each order total equals the sum of its line items; each customer's lifetime spend equals their delivered orders net of refunds), and customer behavior follows their segment. No real people, businesses, or transactions.
-
-## Schema
-
-**customers** (1,000,000 rows) — customer_id, signup_date, region, segment (new/casual/loyal/vip), lifetime_orders, lifetime_spend, email_domain
-
-**products** (50,000 rows) — product_id, category, subcategory, price, cost, brand, launch_date, avg_rating
-
-**sessions** (7,455,296 rows) — session_id, customer_id (FK), session_start, device, channel, pages_viewed, converted
-
-**orders** (1,075,683 rows) — order_id, customer_id (FK), session_id (FK), order_date, status (placed/shipped/delivered/returned/cancelled), item_count, order_total, payment_method
-
-**order_items** (4,280,732 rows) — order_item_id, order_id (FK), product_id (FK), quantity, unit_price, line_total
-
-**returns** (400,293 rows) — return_id, order_id (FK), order_item_id (FK), product_id (FK), return_date, reason, refund_amount
-
-**support_tickets** (66,938 rows) — ticket_id, customer_id (FK), order_id (FK), created_date, category, priority, status, resolution_days
-
-## Format
-
-Snappy-compressed Parquet, one file per table.
-
-## Quick start
-
-```python
-import pandas as pd
-customers = pd.read_parquet("customers.parquet")
-orders = pd.read_parquet("orders.parquet")
-items = pd.read_parquet("order_items.parquet")
-```
-
-```python
-from datasets import load_dataset
-ds = load_dataset("ziadatalabs/FreeSyntheticEcommerceTwin")
-```
-
-```python
-import duckdb
-duckdb.sql("""
-  SELECT c.segment, COUNT(DISTINCT o.order_id) orders, SUM(o.order_total) revenue
-  FROM 'customers.parquet' c
-  JOIN 'orders.parquet' o USING (customer_id)
-  GROUP BY c.segment
-""").show()
-```
-
-## Notes
-
-- Fully synthetic — no real customers, products, orders, or businesses.
-- The numbers reconcile: order_total = sum of its order_items line_totals; customer lifetime_spend/lifetime_orders = their actual delivered orders net of refunds.
-- Segment drives behavior: vip/loyal customers have more sessions, higher conversion, larger baskets, and higher spend than casual/new.
-- Returns correlate with product category (apparel returns most); a returned item creates a matching returns row, and support tickets are far more likely on returned or cancelled orders.
-
-## License & Usage
-
-CC BY-NC 4.0. Free for non-commercial use.
-
-Want more free datasets? Hit the ❤️ and follow. And we take requests — tell us what synthetic data you need, and we'll build it.
+The project uses a fully synthetic e-commerce dataset containing approximately 14.3 million records across seven relational tables.
 
 ---
-Zia Data Labs — zia.data.team@protonmail.com
+
+## 1. Project Overview
+
+The objective of this project is to analyze a synthetic e-commerce business and transform raw transactional data into meaningful business insights.
+
+The analysis focuses on:
+
+- Customer segmentation and purchasing behavior
+- Customer retention and cohort analysis
+- Revenue trends and growth analysis
+- Product and category performance
+- Product profitability
+- Returns and refund analysis
+- Website session and conversion analysis
+- Customer support performance
+- Data quality and financial reconciliation
+
+The project follows an end-to-end analytics workflow, from raw Parquet data exploration to SQL analysis and an interactive Excel dashboard.
+
+## 2. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Data exploration and analysis |
+| Pandas | Data manipulation |
+| DuckDB | Querying Parquet files |
+| SQL | Business analysis and aggregations |
+| Jupyter Notebook | Analysis environment |
+| Microsoft Excel | Dashboard development |
+| Git & GitHub | Version control and project publishing |
+
+## 3. Dataset Description
+
+**Dataset:** Free Synthetic E-commerce Twin 14M  
+**Source:** [Hugging Face – HariJha](https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M)  
+**Format:** Snappy-compressed Parquet  
+**License:** CC BY-NC 4.0
+
+The dataset contains seven relational tables:
+
+| Table | Records | Description |
+|---|---:|---|
+| customers | 1,000,000 | Customer information and lifetime metrics |
+| products | 50,000 | Product details, categories, prices and costs |
+| sessions | 7,455,296 | Website sessions and conversion activity |
+| orders | 1,075,683 | Customer orders and transaction details |
+| order_items | 4,280,732 | Individual items within orders |
+| returns | 400,293 | Product returns and refunds |
+| support_tickets | 66,938 | Customer support interactions |
+
+**Total records: 14,328,942**
+
+The dataset is fully synthetic. It contains no real customers, businesses or transactions.
+
+### Dataset Characteristics
+
+- Foreign key relationships connect the seven tables.
+- Order totals reconcile with their corresponding order items.
+- Customer lifetime metrics are designed to reflect purchasing behavior.
+- Customer segments influence sessions, conversion, basket size and spending.
+- Returns are associated with product categories and customer support activity.
+
+## 4. Project Structure
+
+```text
+Synthetic E-commerce Twin/
+│
+├── Data/
+│   ├── Raw/
+│   │   └── Parquet dataset files
+│   │
+│   └── Processed/
+│       ├── ecommerce_analysis.xlsx
+│       ├── executive_kpis.xlsx
+│       └── analysis outputs
+│
+├── Excel/
+│   └── Practice_Data.xlsx
+│
+├── notebooks/
+│   └── 01_dataset_exploration.ipynb
+│
+├── reports/
+│
+├── README.md
+└── .gitignore
+```
+
+Raw dataset files are excluded from this GitHub repository because of their size. They can be downloaded from the original Hugging Face dataset page.
+
+## 5. Analysis Performed
+
+### Customer Analytics
+- Customer distribution by segment.
+- Customer lifetime spending analysis.
+- Repeat purchase behavior.
+- Customer retention analysis.
+- Monthly cohort analysis.
+
+### Revenue Analytics
+- Monthly revenue trends.
+- Month-over-month revenue growth.
+- Quarterly revenue analysis.
+- Quarter-over-quarter growth.
+- Yearly revenue trends.
+- Revenue contribution by customer segment.
+
+### Product Analytics
+- Top-performing products by revenue.
+- Product category performance.
+- Units sold and revenue comparison.
+- Product-level gross profit and margin analysis.
+
+### Returns Analytics
+- Total returns and refund analysis.
+- Return reasons.
+- Return rates by product category.
+
+### Session Analytics
+- Website session analysis.
+- Conversion rate by device.
+- Conversion rate by acquisition channel.
+
+### Customer Support Analytics
+- Ticket status distribution.
+- Ticket category analysis.
+- Ticket priority analysis.
+- Average resolution time.
+
+### Data Quality Validation
+- Duplicate primary key checks.
+- Selected null-value checks.
+- Foreign key integrity checks.
+- Negative value validation.
+- Order and order-item financial reconciliation.
+
+## 6. Key Business Findings
+
+The following findings were obtained from the analyzed dataset.
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 1,000,000 |
+| Total Orders | 1,075,683 |
+| Delivered Orders | 1,014,925 |
+| Delivered Order Value | $463.93M |
+| Average Order Value | $457.11 |
+| Total Sessions | 7,455,296 |
+| Session Conversion Rate | 14.43% |
+| Return Records | 400,293 |
+| Total Refund Amount | $43.29M |
+| Customer Support Tickets | 66,938 |
+
+### Customer Insights
+- VIP customers represent approximately 6.97% of the customer base.
+- VIP customers contribute approximately 56.85% of total customer lifetime spending.
+- Repeat purchase rate across the available order history is approximately 50.92%.
+- VIP and loyal customers contribute approximately 86.49% of delivered order value.
+
+### Product Insights
+- Electronics generates the highest category revenue.
+- The highest-revenue product is SKU016346, generating approximately $210,788.
+- SKU009527 generates the highest gross profit among the top ten products analyzed.
+- SKU013599 has the highest gross margin among those top ten products.
+
+### Returns Insights
+- Apparel has the highest observed category return rate at approximately 7.64%.
+- Beauty has the lowest observed category return rate at approximately 1.68%.
+
+### Session Insights
+- Mobile accounts for the largest number of sessions.
+- Desktop has a slightly higher conversion rate than mobile and tablet.
+- Conversion rates are very similar across devices and acquisition channels.
+
+### Revenue Insights
+- Delivered revenue increases substantially across the analyzed years.
+- July has the highest aggregate monthly revenue across the available dataset.
+- Average order value remains relatively stable across calendar months.
+
+*Note: These findings describe the synthetic dataset and should not be interpreted as real-world e-commerce market statistics.*
+
+## 7. Excel Dashboard
+
+The project includes an Excel dashboard containing six KPI cards and six visualizations.
+
+### Key Performance Indicators
+- Total Orders
+- Delivered Revenue
+- Total Customers
+- Average Order Value
+- Session Conversion Rate
+- Total Refunds
+
+### Dashboard Visualizations
+1. Monthly Revenue Trend
+2. Customer Segment Distribution
+3. Revenue by Product Category
+4. Return Rate by Product Category
+5. Session
