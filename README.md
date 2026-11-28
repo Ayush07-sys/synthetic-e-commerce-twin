@@ -204,4 +204,83 @@ The project includes an Excel dashboard containing six KPI cards and six visuali
 2. Customer Segment Distribution
 3. Revenue by Product Category
 4. Return Rate by Product Category
-5. Session
+5. Session Conversion Rate by Device
+6. Customer Support Ticket Status
+
+**Dashboard workbook:** `Data/Processed/ecommerce_analysis.xlsx`
+
+## 8. How to Run the Project
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Ayush07-sys/synthetic-e-commerce-twin.git
+```
+
+### Step 2: Navigate to the project
+
+```bash
+cd synthetic-e-commerce-twin
+```
+
+### Step 3: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 4: Install the required libraries
+
+```bash
+pip install pandas duckdb pyarrow jupyterlab openpyxl
+```
+
+### Step 5: Download the dataset
+
+Download the seven Parquet files from:
+
+[Hugging Face – Free E-commerce Twin 14M](https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M)
+
+Place them inside:
+
+```text
+Data/Raw/
+```
+
+### Step 6: Launch JupyterLab
+
+```bash
+jupyter lab
+```
+
+Open `notebooks/01_dataset_exploration.ipynb` and run the analysis.
+
+## 9. License and Attribution
+
+The dataset is licensed under **CC BY-NC 4.0**.
+
+Dataset attribution:
+
+**Free Synthetic E-commerce Twin 14M – HariJha**
+
+[Hugging Face Dataset Repository](https://huggingface.co/datasets/HariJha/FreeEcommerceTwin14M)
+
+This project uses the dataset for non-commercial educational and portfolio purposes. The dataset is synthetic and does not contain real customer or business information.
+
+Please review the original dataset license before reusing or redistributing the data.
+
+## 10. Author
+
+**Ayush Kumar**
+
+GitHub: [Ayush07-sys](https://github.com/Ayush07-sys)
+
+---
+
+*This project demonstrates an end-to-end data analytics workflow using Python, SQL, DuckDB, Jupyter Notebook and Microsoft Excel.*
