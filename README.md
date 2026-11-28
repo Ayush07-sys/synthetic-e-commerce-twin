@@ -205,7 +205,7 @@ The project includes an Excel dashboard containing six KPI cards and six visuali
 
 ### Excel Dashboard Preview
 
-![Excel Dashboard](images/dashboard_preview.png)
+![Excel Dashboard](dashboard_preview.png)
 
 ### Key Performance Indicators
 
